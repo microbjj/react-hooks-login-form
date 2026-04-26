@@ -1,6 +1,7 @@
 import { fetchUser } from '@/api/fetch-user'
+import { State } from '@/types/types'
 
-export async function loginAction(prevState: State, formData: FormData) {
+export async function loginAction(_: State, formData: FormData) {
     const logout = formData.get('logout')
     if (logout === 'true') {
         return {
@@ -15,7 +16,7 @@ export async function loginAction(prevState: State, formData: FormData) {
         return { user: null, error: 'Неверный email' }
     }
 
-    const user = await fetchUser()
+    const user = await fetchUser(email)
 
     return { user, error: null }
 }

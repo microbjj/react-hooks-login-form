@@ -1,11 +1,11 @@
-interface User {
+export interface User {
     id: number
     name: string
     username: string
     email: string
 }
 
-interface State {
+export interface State {
     user: User | null
     error: string | null
 }
